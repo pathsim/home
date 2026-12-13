@@ -172,7 +172,7 @@ export const packages: Record<string, PackageConfig> = {
 			darkMobile: 'screenshots/fastsim-dark-mobile.png',
 			lightMobile: 'screenshots/fastsim-light-mobile.png'
 		},
-		app: 'https://fast.pathsim.org/app',
+		app: 'https://fast.pathsim.org/editor/',
 		screenshotUrl: 'https://fast.pathsim.org',
 		docs: `${external.docs}/fastsim`,
 		github: `${external.github}/fastsim`
