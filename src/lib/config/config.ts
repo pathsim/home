@@ -20,19 +20,10 @@ export const external = {
 // PACKAGES
 // ============================================
 
-export interface ScreenshotConfig {
-	dark: string;
-	light: string;
-	darkMobile?: string;
-	lightMobile?: string;
-}
-
 export interface PackageConfig {
 	name: string;
 	shortName: string;
 	description: string;
-	logo: string;
-	screenshot?: ScreenshotConfig;
 	docs?: string;
 	api?: string;
 	examples?: string;
@@ -50,13 +41,6 @@ export const packages: Record<string, PackageConfig> = {
 		name: 'PathSim',
 		shortName: 'pathsim',
 		description: 'Build and simulate continuous-time, discrete-time, and hybrid dynamical systems using block diagrams.',
-		logo: 'pathsim_logo.png',
-		screenshot: {
-			dark: 'screenshots/pathsim-dark.png',
-			light: 'screenshots/pathsim-light.png',
-			darkMobile: 'screenshots/pathsim-dark-mobile.png',
-			lightMobile: 'screenshots/pathsim-light-mobile.png'
-		},
 		docs: `${external.docs}/pathsim`,
 		api: `${external.docs}/pathsim/api`,
 		examples: `${external.docs}/pathsim/examples`,
@@ -67,13 +51,6 @@ export const packages: Record<string, PackageConfig> = {
 		name: 'PathSim-Chem',
 		shortName: 'chem',
 		description: 'Thermodynamic property correlations, activity coefficients, equations of state, and tritium processing.',
-		logo: 'pathsim_chem_logo.png',
-		screenshot: {
-			dark: 'screenshots/chem-dark.png',
-			light: 'screenshots/chem-light.png',
-			darkMobile: 'screenshots/chem-dark-mobile.png',
-			lightMobile: 'screenshots/chem-light-mobile.png'
-		},
 		docs: `${external.docs}/chem`,
 		api: `${external.docs}/chem/api`,
 		examples: `${external.docs}/chem/examples`,
@@ -84,13 +61,6 @@ export const packages: Record<string, PackageConfig> = {
 		name: 'PathSim-Batt',
 		shortName: 'batt',
 		description: 'Battery cell blocks with PyBaMM integration for coupled electrothermal simulation.',
-		logo: 'pathsim_batt_logo.png',
-		screenshot: {
-			dark: 'screenshots/batt-dark.png',
-			light: 'screenshots/batt-light.png',
-			darkMobile: 'screenshots/batt-dark-mobile.png',
-			lightMobile: 'screenshots/batt-light-mobile.png'
-		},
 		docs: `${external.docs}/batt`,
 		api: `${external.docs}/batt/api`,
 		pypi: `${external.pypi}/pathsim-batt`,
@@ -100,13 +70,6 @@ export const packages: Record<string, PackageConfig> = {
 		name: 'PathSim-Vehicle',
 		shortName: 'vehicle',
 		description: 'Tire models, suspension systems, and powertrain components for vehicle dynamics simulation.',
-		logo: 'pathsim_vehicle_logo.png',
-		screenshot: {
-			dark: 'screenshots/vehicle-dark.png',
-			light: 'screenshots/vehicle-light.png',
-			darkMobile: 'screenshots/vehicle-dark-mobile.png',
-			lightMobile: 'screenshots/vehicle-light-mobile.png'
-		},
 		docs: `${external.docs}/vehicle`,
 		api: `${external.docs}/vehicle/api`,
 		pypi: `${external.pypi}/pathsim-vehicle`,
@@ -116,13 +79,6 @@ export const packages: Record<string, PackageConfig> = {
 		name: 'PathSim-Flight',
 		shortName: 'flight',
 		description: 'Six degrees of freedom equations of motion, aerodynamics, and propulsion for flight simulation.',
-		logo: 'pathsim_flight_logo.png',
-		screenshot: {
-			dark: 'screenshots/flight-dark.png',
-			light: 'screenshots/flight-light.png',
-			darkMobile: 'screenshots/flight-dark-mobile.png',
-			lightMobile: 'screenshots/flight-light-mobile.png'
-		},
 		docs: `${external.docs}/flight`,
 		api: `${external.docs}/flight/api`,
 		pypi: `${external.pypi}/pathsim-flight`,
@@ -132,13 +88,6 @@ export const packages: Record<string, PackageConfig> = {
 		name: 'PathSim-RF',
 		shortName: 'rf',
 		description: 'S-parameter networks, transmission lines, amplifiers, and mixers for RF and microwave simulation.',
-		logo: 'pathsim_rf_logo.png',
-		screenshot: {
-			dark: 'screenshots/rf-dark.png',
-			light: 'screenshots/rf-light.png',
-			darkMobile: 'screenshots/rf-dark-mobile.png',
-			lightMobile: 'screenshots/rf-light-mobile.png'
-		},
 		docs: `${external.docs}/rf`,
 		api: `${external.docs}/rf/api`,
 		examples: `${external.docs}/rf/examples`,
@@ -149,29 +98,27 @@ export const packages: Record<string, PackageConfig> = {
 		name: 'PathSim-FMI',
 		shortName: 'fmi',
 		description: 'Wrap Co-Simulation and Model-Exchange FMUs (FMI 2.0 / 3.0) as PathSim blocks, driven by FMPy.',
-		logo: 'pathsim_fmi_logo.png',
-		screenshot: {
-			dark: 'screenshots/fmi-dark.png',
-			light: 'screenshots/fmi-light.png',
-			darkMobile: 'screenshots/fmi-dark-mobile.png',
-			lightMobile: 'screenshots/fmi-light-mobile.png'
-		},
 		docs: `${external.docs}/fmi`,
 		api: `${external.docs}/fmi/api`,
 		pypi: `${external.pypi}/pathsim-fmi`,
 		github: `${external.github}/pathsim-fmi`
 	},
+	fusion: {
+		name: 'PathSim-Fusion',
+		shortName: 'fusion',
+		description: 'Dynamic models of the fuel cycle and balance of plant for fusion power plants.',
+		app: 'https://fusion.pathsim.org/',
+		screenshotUrl: `${external.docs}/fusion`,
+		docs: `${external.docs}/fusion`,
+		api: `${external.docs}/fusion/api`,
+		examples: `${external.docs}/fusion/examples`,
+		pypi: `${external.pypi}/pathsim-fusion`,
+		github: `${external.github}/pathsim-fusion`
+	},
 	fastsim: {
 		name: 'FastSim',
 		shortName: 'fastsim',
 		description: 'Fast Rust reimplementation of PathSim with an identical Python API and standalone C code generation for embedded deployment.',
-		logo: 'fastsim_logo.png',
-		screenshot: {
-			dark: 'screenshots/fastsim-dark.png',
-			light: 'screenshots/fastsim-light.png',
-			darkMobile: 'screenshots/fastsim-dark-mobile.png',
-			lightMobile: 'screenshots/fastsim-light-mobile.png'
-		},
 		app: 'https://fast.pathsim.org/editor/',
 		screenshotUrl: 'https://fast.pathsim.org',
 		docs: `${external.docs}/fastsim`,
@@ -181,20 +128,13 @@ export const packages: Record<string, PackageConfig> = {
 		name: 'PathView',
 		shortName: 'pathview',
 		description: 'Visual block diagram editor for building and simulating PathSim models in the browser.',
-		logo: 'pathview_logo.png',
-		screenshot: {
-			dark: 'screenshots/pathview-dark.png',
-			light: 'screenshots/pathview-light.png',
-			darkMobile: 'screenshots/pathview-dark-mobile.png',
-			lightMobile: 'screenshots/pathview-light-mobile.png'
-		},
 		app: external.view,
 		github: `${external.github}/pathview`
 	}
 };
 
 // Package display order for ecosystem section
-export const packageOrder = ['pathview', 'fastsim', 'pathsim', 'chem', 'batt', 'vehicle', 'flight', 'rf', 'fmi'] as const;
+export const packageOrder = ['pathview', 'fastsim', 'pathsim', 'chem', 'batt', 'vehicle', 'flight', 'rf', 'fmi', 'fusion'] as const;
 
 // ============================================
 // NAVIGATION
@@ -214,7 +154,7 @@ export const nav = {
 // ============================================
 
 export const hero = {
-	tagline: 'Python native System modeling',
+	tagline: 'Python-native system modeling',
 	description:
 		'Build, simulate, and analyze continuous-time, discrete-time, and hybrid systems using intuitive block diagrams. From simple ODEs to complex multi-domain simulations.',
 	metaDescription:
@@ -275,7 +215,7 @@ export const features: Feature[] = [
 	},
 	{
 		title: 'Domain Toolboxes',
-		description: 'Specialized blocks for chemical, vehicle, flight, and RF engineering.'
+		description: 'Toolboxes cover batteries, chemistry, flight, fusion, RF, vehicles and FMI.'
 	}
 ];
 

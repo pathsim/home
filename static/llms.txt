@@ -4,29 +4,34 @@
 
 ## Overview
 
-PathSim provides Python-native system modeling with intuitive block diagrams. From simple ODEs to complex multi-domain simulations.
+Build, simulate, and analyze continuous-time, discrete-time, and hybrid systems using intuitive block diagrams. From simple ODEs to complex multi-domain simulations.
 
-Install: `pip install pathsim` or `conda install -c conda-forge pathsim`
+- `pip install pathsim`
+- `conda install -c conda-forge pathsim`
 
 ## Features
 
-- **Hot-Swappable**: Switch blocks and solvers during active simulation at runtime.
-- **MIMO Capable**: Multiple input, multiple output ports built into all blocks.
-- **18+ Solvers**: Implicit, explicit, and adaptive integrators for stiff and non-stiff systems.
-- **Hierarchical**: Nested subsystems for modular, reusable component design.
-- **Event Handling**: Zero-crossing detection and scheduled events for hybrid systems.
-- **Extensible**: Create custom blocks by subclassing the base Block class.
-- **Browser Editor**: Design and simulate visually with PathView using Pyodide.
-- **Domain Toolboxes**: Specialized blocks for chemical, vehicle, flight, and RF engineering.
+- **Hot-Swappable** - Switch blocks and solvers during active simulation at runtime.
+- **MIMO Capable** - Multiple input, multiple output ports built into all blocks.
+- **30+ Solvers** - Implicit, explicit, and adaptive integrators for stiff and non-stiff systems.
+- **Hierarchical** - Nested subsystems for modular, reusable component design.
+- **Event Handling** - Zero-crossing detection and scheduled events for hybrid systems.
+- **Extensible** - Create custom blocks by subclassing the base Block class.
+- **Browser Editor** - Design and simulate visually with PathView using Pyodide.
+- **Domain Toolboxes** - Toolboxes cover batteries, chemistry, flight, fusion, RF, vehicles and FMI.
 
 ## Ecosystem
 
-- [PathSim](https://github.com/pathsim/pathsim): Core simulation framework — [Docs](https://docs.pathsim.org/pathsim) — [PyPI](https://pypi.org/project/pathsim)
-- [PathSim-Chem](https://github.com/pathsim/pathsim-chem): Chemical engineering blocks — [Docs](https://docs.pathsim.org/chem) — [PyPI](https://pypi.org/project/pathsim-chem)
-- [PathSim-Vehicle](https://github.com/pathsim/pathsim-vehicle): Vehicle dynamics blocks — [Docs](https://docs.pathsim.org/vehicle) — [PyPI](https://pypi.org/project/pathsim-vehicle)
-- [PathSim-Flight](https://github.com/pathsim/pathsim-flight): Flight dynamics blocks — [Docs](https://docs.pathsim.org/flight) — [PyPI](https://pypi.org/project/pathsim-flight)
-- [PathSim-RF](https://github.com/pathsim/pathsim-rf): RF engineering blocks — [Docs](https://docs.pathsim.org/rf) — [PyPI](https://pypi.org/project/pathsim-rf)
-- [PathView](https://view.pathsim.org): Browser-based visual block diagram editor
+- [PathView](https://github.com/pathsim/pathview) - Visual block diagram editor for building and simulating PathSim models in the browser. [App](https://view.pathsim.org)
+- [FastSim](https://github.com/pathsim/fastsim) - Fast Rust reimplementation of PathSim with an identical Python API and standalone C code generation for embedded deployment. [Docs](https://docs.pathsim.org/fastsim) [App](https://fast.pathsim.org/editor/)
+- [PathSim](https://github.com/pathsim/pathsim) - Build and simulate continuous-time, discrete-time, and hybrid dynamical systems using block diagrams. [Docs](https://docs.pathsim.org/pathsim) [PyPI](https://pypi.org/project/pathsim)
+- [PathSim-Chem](https://github.com/pathsim/pathsim-chem) - Thermodynamic property correlations, activity coefficients, equations of state, and tritium processing. [Docs](https://docs.pathsim.org/chem) [PyPI](https://pypi.org/project/pathsim-chem)
+- [PathSim-Batt](https://github.com/pathsim/pathsim-batt) - Battery cell blocks with PyBaMM integration for coupled electrothermal simulation. [Docs](https://docs.pathsim.org/batt) [PyPI](https://pypi.org/project/pathsim-batt)
+- [PathSim-Vehicle](https://github.com/pathsim/pathsim-vehicle) - Tire models, suspension systems, and powertrain components for vehicle dynamics simulation. [Docs](https://docs.pathsim.org/vehicle) [PyPI](https://pypi.org/project/pathsim-vehicle)
+- [PathSim-Flight](https://github.com/pathsim/pathsim-flight) - Six degrees of freedom equations of motion, aerodynamics, and propulsion for flight simulation. [Docs](https://docs.pathsim.org/flight) [PyPI](https://pypi.org/project/pathsim-flight)
+- [PathSim-RF](https://github.com/pathsim/pathsim-rf) - S-parameter networks, transmission lines, amplifiers, and mixers for RF and microwave simulation. [Docs](https://docs.pathsim.org/rf) [PyPI](https://pypi.org/project/pathsim-rf)
+- [PathSim-FMI](https://github.com/pathsim/pathsim-fmi) - Wrap Co-Simulation and Model-Exchange FMUs (FMI 2.0 / 3.0) as PathSim blocks, driven by FMPy. [Docs](https://docs.pathsim.org/fmi) [PyPI](https://pypi.org/project/pathsim-fmi)
+- [PathSim-Fusion](https://github.com/pathsim/pathsim-fusion) - Dynamic models of the fuel cycle and balance of plant for fusion power plants. [Docs](https://docs.pathsim.org/fusion) [PyPI](https://pypi.org/project/pathsim-fusion) [App](https://fusion.pathsim.org/)
 
 ## Links
 
