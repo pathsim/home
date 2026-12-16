@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Footer from '$lib/ui/Footer.svelte';
 	import ActionLinks from '$lib/ui/ActionLinks.svelte';
 	import CodeBlock from '$lib/ui/CodeBlock.svelte';
 	import { base } from '$app/paths';
@@ -137,22 +138,15 @@
 		</div>
 	</section>
 
-	<div class="separator"></div>
-
-	<!-- Footer -->
-	<footer class="footer">
-		<div class="footer-links">
-			<a href={nav.github}>GitHub</a>
-			<span class="footer-dot">&middot;</span>
-			<a href={nav.docs}>Docs</a>
-			<span class="footer-dot">&middot;</span>
-			<a href={nav.consulting}>Consulting</a>
-			<span class="footer-dot">&middot;</span>
-			<a href="mailto:info@pathsim.org">Contact</a>
-		</div>
-		<p class="footer-copy">&copy; 2026 Milan Rother &middot; MIT License</p>
-	</footer>
-
+	<Footer
+		links={[
+			{ href: nav.github, label: 'GitHub' },
+			{ href: nav.docs, label: 'Docs' },
+			{ href: nav.consulting, label: 'Consulting' },
+			{ href: 'mailto:info@pathsim.org', label: 'Contact' }
+		]}
+		note="&copy; 2026 Milan Rother &middot; MIT License"
+	/>
 </main>
 
 
@@ -283,40 +277,5 @@
 		}
 
 
-	}
-
-	/* Footer */
-	.footer {
-		padding: var(--space-xl) 0;
-		text-align: center;
-	}
-
-	.footer-links {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		gap: var(--space-sm);
-		margin-bottom: var(--space-md);
-	}
-
-	.footer-links a {
-		color: var(--text-muted);
-		text-decoration: none;
-		font-size: var(--font-sm);
-		transition: color var(--transition-fast);
-	}
-
-	.footer-links a:hover {
-		color: var(--accent);
-	}
-
-	.footer-dot {
-		color: var(--text-disabled);
-		font-size: var(--font-sm);
-	}
-
-	.footer-copy {
-		color: var(--text-disabled);
-		font-size: var(--font-sm);
 	}
 </style>
