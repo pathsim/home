@@ -1,69 +1,38 @@
 <script lang="ts">
 	import '../app.css';
-	import { onMount } from 'svelte';
-	import Tooltip from '$lib/components/common/Tooltip.svelte';
-	import Header from '$lib/components/layout/Header.svelte';
+	import Tooltip from '$lib/ui/Tooltip.svelte';
+	import Header from '$lib/ui/Header.svelte';
+	import { nav } from '$lib/config/config';
 
 	let { children } = $props();
 
-	let theme = $state<'dark' | 'light'>('dark');
-
-	onMount(() => {
-		const urlTheme = new URL(window.location.href).searchParams.get('theme');
-		if (urlTheme === 'dark' || urlTheme === 'light') {
-			theme = urlTheme;
-			localStorage.setItem('theme', urlTheme);
-		} else {
-			const saved = localStorage.getItem('theme');
-			if (saved === 'light' || saved === 'dark') {
-				theme = saved;
-			} else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-				theme = 'light';
-			}
-		}
-		document.documentElement.setAttribute('data-theme', theme);
-	});
-
-	function toggleTheme(e: MouseEvent) {
-		const apply = () => {
-			theme = theme === 'dark' ? 'light' : 'dark';
-			localStorage.setItem('theme', theme);
-			document.documentElement.setAttribute('data-theme', theme);
-		};
-
-		if (!document.startViewTransition) { apply(); return; }
-
-		const x = e.clientX, y = e.clientY;
-		const maxRadius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-		const transition = document.startViewTransition(apply);
-		transition.ready.then(() => {
-			document.documentElement.animate(
-				{ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`] },
-				{ duration: 500, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' }
-			);
-		});
-	}
+	const links = [
+		{ href: nav.docs, icon: 'book', label: 'Docs' },
+		{ href: nav.editor, icon: 'play', label: 'Editor' },
+		{ href: nav.github, icon: 'github', label: 'GitHub' }
+	];
 </script>
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <Tooltip />
 
 <div class="app">
-	<Header onThemeToggle={toggleTheme} {theme} />
-	<main id="main-content">
+	<Header brand={{ href: '/', icon: 'home', label: 'Home' }} {links} />
+	<div id="main-content" tabindex="-1">
 		{@render children()}
-	</main>
+	</div>
 </div>
 
 <style>
 	.app {
 		height: 100vh;
+		height: 100dvh;
 		display: flex;
 		flex-direction: column;
 		overflow: hidden;
 	}
 
-	main {
+	#main-content {
 		flex: 1;
 		overflow-y: auto;
 		overflow-x: hidden;

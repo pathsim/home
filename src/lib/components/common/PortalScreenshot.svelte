@@ -1,34 +1,33 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
-	import type { ScreenshotConfig } from '$lib/config/config';
 
 	interface Props {
 		id: string;
-		screenshot: ScreenshotConfig;
 		theme: 'dark' | 'light';
-		onnavigate: () => void;
+		href: string;
 	}
 
-	let { id, screenshot, theme, onnavigate }: Props = $props();
+	let { id, theme, href }: Props = $props();
 
-	const src = $derived(theme === 'light' ? screenshot.light : screenshot.dark);
-	const mobileSrc = $derived(
-		theme === 'light' ? screenshot.lightMobile : screenshot.darkMobile
-	);
+	// SSR uses dark previews. Update image URLs after hydration, when Svelte
+	// can change the src and srcset attributes without discarding server HTML.
+	let mounted = $state(false);
+	onMount(() => { mounted = true; });
+	const preview = $derived(base + '/screenshots/' + id + '-' + (mounted ? theme : 'dark'));
 </script>
 
-<button class="portal-screenshot" onclick={onnavigate} aria-label="Open {id}">
+<a class="portal-screenshot" href="{href}{href.includes('?') ? '&' : '?'}theme={theme}" aria-label="Open {id}">
 	<picture>
-		{#if mobileSrc}
-			<source media="(max-width: 600px)" srcset="{base}/{mobileSrc}" />
-		{/if}
+		<source media="(max-width: 600px)" srcset="{preview}-mobile.png" />
 		<img
-			src="{base}/{src}"
+			src="{preview}.png"
 			alt="{id} preview"
+			loading="lazy"
 			class="portal-screenshot-img"
 		/>
 	</picture>
-</button>
+</a>
 
 <style>
 	.portal-screenshot {
