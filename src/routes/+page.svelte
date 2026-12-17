@@ -151,14 +151,10 @@
 
 
 <style>
-	main {
+	section {
 		max-width: var(--content-max-width);
 		margin: 0 auto;
-		padding: 0 var(--space-lg);
-	}
-
-	section {
-		padding: var(--space-xl) 0;
+		padding: var(--space-xl) var(--space-lg);
 	}
 
 	h2 {
@@ -172,7 +168,7 @@
 		text-align: center;
 		gap: var(--space-3xl);
 		align-items: center;
-		padding: var(--space-2xl) 0;
+		padding-block: var(--space-2xl);
 	}
 
 	@media (max-width: 900px) {
@@ -253,12 +249,12 @@
 	}
 
 	@media (max-width: 600px) {
-		main {
-			padding: 0 var(--space-md);
+		section {
+			padding-inline: var(--space-md);
 		}
 
 		.hero {
-			padding: var(--space-xl) 0;
+			padding-block: var(--space-xl);
 			gap: var(--space-xl);
 		}
 
