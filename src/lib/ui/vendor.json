@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/pathsim/ui",
-  "revision": "a0428d6fa44575193b7360edfc5aecf16a9e4ce9",
+  "revision": "ffe0ea64ea163387413f3b2c1e5f5f4ba0cd1599",
   "profile": "site",
   "files": [
     "LICENSE-MIT",
@@ -9,16 +9,24 @@
     "theme.ts",
     "Icon.svelte",
     "Tooltip.svelte",
+    "ThemeToggle.svelte",
+    "controls.css",
     "Header.svelte",
     "Footer.svelte",
+    "Sidebar.svelte",
+    "Drawer.svelte",
     "themeStore.ts",
     "ActionLinks.svelte",
     "CopyButton.svelte",
     "InstallCard.svelte",
     "content.css",
+    "buttons.css",
     "LICENSE-AGPL",
     "site.css",
     "CodeBlock.svelte",
-    "codemirror.ts"
+    "CodePanel.svelte",
+    "python.ts",
+    "feedback.py",
+    "PackageCard.svelte"
   ]
 }

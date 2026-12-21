@@ -2,6 +2,7 @@
 @import './tokens.css';
 @import './navigation.css';
 @import './content.css';
+@import './buttons.css';
 
 /* Reset */
 *,
@@ -86,35 +87,13 @@ pre code {
 	font-size: inherit;
 }
 
-/* Button base */
 button {
-	cursor: pointer;
-	border: none;
-	background: var(--surface-raised);
-	color: var(--text);
-	padding: var(--space-sm) var(--space-lg);
-	border-radius: var(--radius-md);
+	padding-inline: var(--space-lg);
 	font-family: var(--font-ui);
-	font-size: var(--font-base);
-	font-weight: 500;
-	transition: all var(--transition-fast);
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: var(--space-sm);
-}
-
-button:hover {
-	background: var(--surface-hover);
 }
 
 button:active {
 	opacity: 0.9;
-}
-
-button:disabled {
-	opacity: 0.5;
-	cursor: not-allowed;
 }
 
 button.primary {
@@ -124,16 +103,6 @@ button.primary {
 
 button.primary:hover {
 	background: var(--accent-hover);
-}
-
-button.ghost {
-	background: transparent;
-	color: var(--text-muted);
-}
-
-button.ghost:hover {
-	background: var(--surface-hover);
-	color: var(--text);
 }
 
 /* Header actions - inline buttons */
@@ -156,29 +125,14 @@ button.ghost:hover {
 	box-shadow: var(--shadow-md);
 }
 
-/* Card style */
 .card {
-	background: var(--surface-raised);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-lg);
 	padding: var(--space-lg);
-	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.card:hover {
-	border-color: var(--accent);
-	box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .placeholder-tile {
 	border-style: dashed;
 	text-align: center;
 	color: var(--text-muted);
-}
-
-.placeholder-tile:hover {
-	border-color: var(--border);
-	box-shadow: none;
 }
 
 /* Install cards - copyable installation commands */
@@ -192,17 +146,8 @@ button.ghost:hover {
 	padding: 0;
 }
 
-.code-panel .panel-body .loading {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: var(--space-lg);
-	color: var(--text-muted);
-	font-size: var(--font-base);
-}
-
-/* Editor adjusts to content with max ~20 lines before scrolling */
-.code-panel .cm-editor {
+/* Keep long examples and source listings inside the code panel. */
+.code-panel .cm-editor, .code-panel pre {
 	height: auto;
 	max-height: 480px; /* ~20 lines at 24px line height */
 }
@@ -314,89 +259,6 @@ button.ghost:hover {
 	font-size: var(--font-md);
 	color: var(--text-muted);
 	margin-bottom: var(--space-xl);
-}
-
-/* CodeMirror styling */
-.cm-editor {
-	height: 100%;
-	font-size: var(--font-base);
-	background: var(--surface);
-	border-radius: var(--radius-md);
-}
-
-.cm-scroller {
-	font-family: var(--font-mono) !important;
-	font-weight: 500;
-}
-
-.cm-content {
-	padding: 8px 0;
-	caret-color: var(--accent);
-	font-family: var(--font-mono) !important;
-}
-
-.cm-line {
-	font-family: var(--font-mono) !important;
-}
-
-.cm-cursor {
-	border-left-color: var(--accent) !important;
-	border-left-width: 2px !important;
-}
-
-.cm-gutters {
-	background: var(--surface) !important;
-	border-right: 1px solid var(--border) !important;
-	color: var(--text-muted) !important;
-}
-
-.cm-lineNumbers .cm-gutterElement {
-	padding: 0 8px 0 12px;
-}
-
-.cm-activeLineGutter {
-	background: transparent !important;
-	color: var(--text-muted) !important;
-}
-
-.cm-activeLine {
-	background: rgba(255, 255, 255, 0.02) !important;
-}
-
-.cm-selectionBackground {
-	background: var(--accent-bg) !important;
-}
-
-.cm-focused .cm-selectionBackground {
-	background: var(--accent-bg) !important;
-}
-
-/* Light theme CodeMirror */
-[data-theme='light'] .cm-editor {
-	background-color: var(--surface);
-}
-
-[data-theme='light'] .cm-gutters {
-	background-color: var(--surface) !important;
-	border-right: 1px solid var(--border) !important;
-	color: var(--text-muted) !important;
-}
-
-[data-theme='light'] .cm-activeLineGutter {
-	background-color: transparent !important;
-	color: var(--text-muted) !important;
-}
-
-[data-theme='light'] .cm-activeLine {
-	background-color: rgba(0, 0, 0, 0.03) !important;
-}
-
-[data-theme='light'] .cm-selectionBackground {
-	background: var(--accent-bg) !important;
-}
-
-[data-theme='light'] .cm-focused .cm-selectionBackground {
-	background: var(--accent-bg) !important;
 }
 
 /* ============================================
