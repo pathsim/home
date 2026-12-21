@@ -1,11 +1,12 @@
 <script lang="ts">
 	import Footer from '$lib/ui/Footer.svelte';
 	import ActionLinks from '$lib/ui/ActionLinks.svelte';
-	import FeedbackExample from '$lib/components/FeedbackExample.svelte';
+	import feedback from '$lib/ui/feedback.py?raw';
+	import PythonCell from '$lib/ui/PythonCell.svelte';
 	import { base } from '$app/paths';
 	import PackageCard from '$lib/ui/PackageCard.svelte';
 	import PortalScreenshot from '$lib/components/common/PortalScreenshot.svelte';
-	import { packages, packageOrder, nav, hero, installation, features } from '$lib/config/config';
+	import { packages, packageOrder, nav, hero, installation, features, external } from '$lib/config/config';
 	import InstallCard from '$lib/ui/InstallCard.svelte';
 	import { theme } from '$lib/ui/themeStore';
 </script>
@@ -30,7 +31,12 @@
 				{ href: nav.consulting, icon: 'activity', label: 'Consulting' }
 			]} />
 		</div>
-		<FeedbackExample />
+		<PythonCell
+			title="Exponential decay"
+			code={feedback.trimEnd()}
+			deferEditor
+			environment={{ packages: [{ pip: 'pathsim', import: 'pathsim', pre: false }], assetOrigin: external.docs }}
+		/>
 	</section>
 
 	<div class="separator"></div>
