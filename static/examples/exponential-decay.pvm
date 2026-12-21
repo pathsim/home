@@ -1,0 +1,139 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "created": "2026-12-21T13:57:32.750Z",
+    "modified": "2026-12-21T13:57:32.750Z",
+    "name": "exponential-decay"
+  },
+  "graph": {
+    "nodes": [
+      {
+        "id": "01eddb93-7021-4e8a-ab58-eae3103031f6",
+        "type": "Integrator",
+        "name": "x",
+        "position": {
+          "x": 480,
+          "y": 280
+        },
+        "inputs": [
+          {
+            "id": "01eddb93-7021-4e8a-ab58-eae3103031f6-input-0",
+            "nodeId": "01eddb93-7021-4e8a-ab58-eae3103031f6",
+            "name": "in 0",
+            "direction": "input",
+            "index": 0,
+            "color": "#969696"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "01eddb93-7021-4e8a-ab58-eae3103031f6-output-0",
+            "nodeId": "01eddb93-7021-4e8a-ab58-eae3103031f6",
+            "name": "out 0",
+            "direction": "output",
+            "index": 0,
+            "color": "#969696"
+          }
+        ],
+        "params": {
+          "initial_value": "1.0"
+        }
+      },
+      {
+        "id": "23656d1f-8930-4ce5-b005-aa3e5fc3cf0d",
+        "type": "Amplifier",
+        "name": "gain",
+        "position": {
+          "x": 480,
+          "y": 400
+        },
+        "inputs": [
+          {
+            "id": "23656d1f-8930-4ce5-b005-aa3e5fc3cf0d-input-0",
+            "nodeId": "23656d1f-8930-4ce5-b005-aa3e5fc3cf0d",
+            "name": "in 0",
+            "direction": "input",
+            "index": 0,
+            "color": "#969696"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "23656d1f-8930-4ce5-b005-aa3e5fc3cf0d-output-0",
+            "nodeId": "23656d1f-8930-4ce5-b005-aa3e5fc3cf0d",
+            "name": "out 0",
+            "direction": "output",
+            "index": 0,
+            "color": "#969696"
+          }
+        ],
+        "params": {
+          "gain": "-0.5",
+          "_rotation": 2
+        }
+      },
+      {
+        "id": "070681d7-d393-450d-92c9-7b0b1ba0d186",
+        "type": "Scope",
+        "name": "out",
+        "position": {
+          "x": 660,
+          "y": 280
+        },
+        "inputs": [
+          {
+            "id": "070681d7-d393-450d-92c9-7b0b1ba0d186-input-0",
+            "nodeId": "070681d7-d393-450d-92c9-7b0b1ba0d186",
+            "name": "in 0",
+            "direction": "input",
+            "index": 0,
+            "color": "#969696"
+          }
+        ],
+        "outputs": [],
+        "params": {}
+      }
+    ],
+    "connections": [
+      {
+        "id": "b082ea18-2550-47b0-ade5-52297cb9669a",
+        "sourceNodeId": "01eddb93-7021-4e8a-ab58-eae3103031f6",
+        "sourcePortIndex": 0,
+        "targetNodeId": "23656d1f-8930-4ce5-b005-aa3e5fc3cf0d",
+        "targetPortIndex": 0
+      },
+      {
+        "id": "f1ebddde-259e-43a6-b896-c8b01ffcbc3e",
+        "sourceNodeId": "01eddb93-7021-4e8a-ab58-eae3103031f6",
+        "sourcePortIndex": 0,
+        "targetNodeId": "070681d7-d393-450d-92c9-7b0b1ba0d186",
+        "targetPortIndex": 0
+      },
+      {
+        "id": "3fdb41f8-7573-4e18-b99b-14c1770e1df1",
+        "sourceNodeId": "23656d1f-8930-4ce5-b005-aa3e5fc3cf0d",
+        "sourcePortIndex": 0,
+        "targetNodeId": "01eddb93-7021-4e8a-ab58-eae3103031f6",
+        "targetPortIndex": 0
+      }
+    ],
+    "annotations": []
+  },
+  "events": [],
+  "codeContext": {
+    "code": ""
+  },
+  "simulationSettings": {
+    "duration": "10.0",
+    "dt": "0.01",
+    "solver": "SSPRK22",
+    "adaptive": false,
+    "atol": null,
+    "rtol": null,
+    "ftol": null,
+    "dt_min": null,
+    "dt_max": null,
+    "ghostTraces": 0,
+    "plotResults": true
+  }
+}
