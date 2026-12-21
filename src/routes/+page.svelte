@@ -1,12 +1,12 @@
 <script lang="ts">
 	import Footer from '$lib/ui/Footer.svelte';
 	import ActionLinks from '$lib/ui/ActionLinks.svelte';
+	import feedback from '$lib/ui/feedback.py?raw';
 	import CodeBlock from '$lib/ui/CodeBlock.svelte';
 	import { base } from '$app/paths';
-	import Icon from '$lib/ui/Icon.svelte';
+	import PackageCard from '$lib/ui/PackageCard.svelte';
 	import PortalScreenshot from '$lib/components/common/PortalScreenshot.svelte';
-	import { tooltip } from '$lib/ui/Tooltip.svelte';
-	import { packages, packageOrder, nav, hero, installation, features, exampleCode } from '$lib/config/config';
+	import { packages, packageOrder, nav, hero, installation, features } from '$lib/config/config';
 	import InstallCard from '$lib/ui/InstallCard.svelte';
 	import { theme } from '$lib/ui/themeStore';
 </script>
@@ -32,7 +32,7 @@
 			]} />
 		</div>
 		<div class="hero-visual">
-			<CodeBlock code={exampleCode} />
+			<CodeBlock code={feedback.trimEnd()} />
 		</div>
 	</section>
 
@@ -80,45 +80,9 @@
 		<div class="tile-grid cols-3">
 			{#each packageOrder as pkgId}
 				{@const pkg = packages[pkgId]}
-				<div class="ecosystem-card tile elevated">
-					<div class="card-info panel-header">
-						<div class="card-info-row">
-							<span>{pkg.shortName}</span>
-							<div class="header-actions">
-								{#if pkg.app}
-									<a href={pkg.app} class="icon-btn" aria-label="{pkg.name} App" use:tooltip={'App'}>
-										<Icon name="play" size={14} />
-									</a>
-								{/if}
-								{#if pkg.api}
-									<a href={pkg.api} class="icon-btn" aria-label="{pkg.name} API" use:tooltip={'API'}>
-										<Icon name="braces" size={14} />
-									</a>
-								{/if}
-								{#if pkg.docs}
-									<a href={pkg.docs} class="icon-btn" aria-label="{pkg.name} Docs" use:tooltip={'Docs'}>
-										<Icon name="book" size={14} />
-									</a>
-								{/if}
-								{#if pkg.pypi}
-									<a href={pkg.pypi} class="icon-btn" aria-label="{pkg.name} PyPI" use:tooltip={'PyPI'}>
-										<Icon name="package" size={14} />
-									</a>
-								{/if}
-								{#if pkg.examples}
-									<a href={pkg.examples} class="icon-btn" aria-label="{pkg.name} Examples" use:tooltip={'Examples'}>
-										<Icon name="code" size={14} />
-									</a>
-								{/if}
-								<a href={pkg.github} class="icon-btn" aria-label="{pkg.name} GitHub" use:tooltip={'GitHub'}>
-									<Icon name="github" size={14} />
-								</a>
-							</div>
-						</div>
-						<div class="card-description">{pkg.description}</div>
-					</div>
+				<PackageCard {pkg}>
 					<PortalScreenshot id={pkgId} theme={$theme} href={pkg.app || pkg.docs!} />
-				</div>
+				</PackageCard>
 			{/each}
 		</div>
 	</section>
@@ -200,52 +164,10 @@
 		margin-inline: auto;
 	}
 
-
-
 	.hero-visual {
 		min-width: 0;
 		text-align: left;
 		box-shadow: var(--shadow-sm);
-	}
-
-	.ecosystem-card {
-		position: relative;
-	}
-
-	.card-info {
-		display: block;
-		position: absolute;
-		inset: 0 0 auto;
-		z-index: 1;
-	}
-
-	.card-info-row {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-
-	.card-description {
-		font-size: var(--font-sm);
-		font-weight: 400;
-		color: var(--text-muted);
-		text-transform: none;
-		letter-spacing: normal;
-		max-height: 0;
-		overflow: hidden;
-		opacity: 0;
-		transition: max-height 0.15s ease, opacity 0.15s ease, margin 0.15s ease;
-	}
-
-	.ecosystem-card:is(:hover, :focus-within) .card-description {
-		max-height: 100px;
-		opacity: 1;
-		margin-top: 4px;
-	}
-
-
-	.ecosystem-card :global(.portal-screenshot) {
-		padding-top: var(--header-height);
 	}
 
 	@media (max-width: 600px) {

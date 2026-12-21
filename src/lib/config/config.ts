@@ -218,26 +218,3 @@ export const features: Feature[] = [
 		description: 'Toolboxes cover batteries, chemistry, flight, fusion, RF, vehicles and FMI.'
 	}
 ];
-
-// ============================================
-// EXAMPLE CODE
-// ============================================
-
-export const exampleCode = `from pathsim import Simulation, Connection
-from pathsim.blocks import Integrator, Amplifier, Scope
-
-# blocks
-integ = Integrator(1.0)
-amp = Amplifier(-0.5)
-scope = Scope()
-
-# connections (feedback loop)
-connections = [
-    Connection(integ, amp, scope),
-    Connection(amp, integ)
-]
-
-# simulate
-sim = Simulation([integ, amp, scope], connections)
-sim.run(10.0)
-scope.plot()`;
