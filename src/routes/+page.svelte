@@ -1,8 +1,7 @@
 <script lang="ts">
 	import Footer from '$lib/ui/Footer.svelte';
 	import ActionLinks from '$lib/ui/ActionLinks.svelte';
-	import feedback from '$lib/ui/feedback.py?raw';
-	import CodeBlock from '$lib/ui/CodeBlock.svelte';
+	import FeedbackExample from '$lib/components/FeedbackExample.svelte';
 	import { base } from '$app/paths';
 	import PackageCard from '$lib/ui/PackageCard.svelte';
 	import PortalScreenshot from '$lib/components/common/PortalScreenshot.svelte';
@@ -31,9 +30,7 @@
 				{ href: nav.consulting, icon: 'activity', label: 'Consulting' }
 			]} />
 		</div>
-		<div class="hero-visual">
-			<CodeBlock code={feedback.trimEnd()} />
-		</div>
+		<FeedbackExample />
 	</section>
 
 	<div class="separator"></div>
@@ -164,12 +161,6 @@
 		margin-inline: auto;
 	}
 
-	.hero-visual {
-		min-width: 0;
-		text-align: left;
-		box-shadow: var(--shadow-sm);
-	}
-
 	@media (max-width: 600px) {
 		section {
 			padding-inline: var(--space-md);
@@ -180,8 +171,7 @@
 			gap: var(--space-xl);
 		}
 
-		.hero-content,
-		.hero-visual {
+		.hero-content {
 			min-width: 0;
 			max-width: 100%;
 		}
@@ -193,7 +183,11 @@
 		.description {
 			max-width: 100%;
 		}
+	}
 
-
+	@media (max-width: 380px) {
+		.hero-content :global(.action-card) {
+			padding-inline: var(--space-xs);
+		}
 	}
 </style>

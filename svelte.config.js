@@ -7,6 +7,7 @@ const basePath = process.env.BASE_PATH || '';
 const config = {
 	preprocess: vitePreprocess(),
 	kit: {
+		prerender: { origin: 'https://pathsim.org' },
 		adapter: adapter({
 			pages: 'build',
 			assets: 'build',
